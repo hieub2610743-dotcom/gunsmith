@@ -1,0 +1,49 @@
+MATCHLOCK MOD (SÚNG HỎA MAI) — DỰ ÁN FABRIC 1.20.1 BUILD TRÊN GITHUB
+=====================================================================
+
+1. CÁCH ĐƯA LÊN GITHUB & BUILD FILE .JAR
+----------------------------------------
+1. Giải nén file zip này.
+2. Tạo 1 repository mới trên GitHub (ví dụ: matchlock-mod-1.20.1).
+3. Đưa TOÀN BỘ các tệp & thư mục BÊN TRONG thư mục matchlock_mod/
+   lên thẳng THƯ MỤC GỐC của repository GitHub:
+   - .github/workflows/build.yml   (LƯU Ý: giữ nguyên thư mục ẩn .github!)
+   - .gitignore
+   - build.gradle
+   - settings.gradle
+   - gradle.properties
+   - gradle/wrapper/gradle-wrapper.properties
+   - src/
+   - sung_hoa_mai/                 (tùy chọn, dữ liệu gốc Bedrock Blockbench)
+   - java_display_optional/        (tùy chọn, file .bbmodel góc cầm Java)
+4. Nếu tải lên qua giao diện web GitHub: đảm bảo file .github/workflows/build.yml
+   được tạo/push đầy đủ (trình duyệt hoặc thao tác kéo-thả có thể bỏ qua thư mục ẩn;
+   an toàn nhất là dùng git push hoặc tạo trực tiếp file trên web ở mục Add file).
+5. Vào tab Actions -> "Build Fabric 1.20.1 Mod" -> chờ job "build" báo xanh
+   (hoặc bấm "Run workflow" để chạy tay).
+6. Kéo xuống mục Artifacts -> tải "matchlock_mod-fabric-1.20.1", giải nén lấy file
+   matchlock_mod-1.0.0.jar bỏ vào thư mục mods/ của Minecraft Fabric 1.20.1
+   (cần cài kèm Fabric API 0.92.2+1.20.1 hoặc mới hơn cho 1.20.1).
+
+2. THÔNG SỐ CẤU HÌNH BUILD
+--------------------------
+- Minecraft      : 1.20.1
+- Yarn mappings  : 1.20.1+build.10
+- Fabric Loader  : 0.15.11 (fabric.mod.json yêu cầu >=0.14.21)
+- Fabric API     : 0.92.2+1.20.1
+- Fabric Loom    : 1.6-SNAPSHOT
+- Gradle         : 8.6 (chạy qua gradle/actions/setup-gradle@v4, không cần gradle-wrapper.jar)
+- Java           : 17 (Temurin)
+- Mod ID         : matchlock_mod (phiên bản lấy động từ gradle.properties qua ${version})
+
+3. TÀI NGUYÊN & TÊN GỌI ĐÃ ĐỒNG BỘ
+----------------------------------
+- Thực thể đạn: matchlock_mod:copper_ammo (CopperAmmoEntity / COPPER_AMMO / "Copper Ammo" / "Đạn đồng")
+- Item đạn    : matchlock_mod:copper_cartridge (công thức: 1 đồng + 1 thuốc súng + 1 giấy -> 4 viên)
+- Item súng   : matchlock_mod:matchlock_musket (sát thương 20, độ bền 250, nạp 5.0s, Power/Quick Charge/Piercing/Unbreaking/Mending)
+- Model súng Java: src/main/resources/assets/matchlock_mod/models/item/matchlock_musket.json
+  (xuất từ matchlock_musket_v2_java_display.bbmodel, UV đã quy đổi từ 64x64 về [0..16], kèm texture 64x64)
+- Icon đạn tạm   : src/main/resources/assets/matchlock_mod/textures/item/copper_cartridge.png (16x16 nền trong suốt)
+  Bạn có thể thay bằng icon tự vẽ bất cứ lúc nào (giữ nguyên tên file).
+- Bộ animation Bedrock 6 hành động + particle + .wav gốc nằm nguyên trong sung_hoa_mai/
+  (để chạy animation 3D trong game Java cần tích hợp thêm thư viện GeckoLib/AzureLib và đổi .wav -> .ogg).
